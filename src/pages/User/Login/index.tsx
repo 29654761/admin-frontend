@@ -193,10 +193,6 @@ const Login: React.FC = () => {
   };
   const { code, msg, data } = userLoginState;
 
-  useEffect(()=>{
-    console.log('===>',REACT_APP_API_URL)
-    console.log(process.env)
-  })
   
   return (
 
