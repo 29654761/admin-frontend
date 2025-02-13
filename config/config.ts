@@ -7,17 +7,16 @@ import routes from './routes';
 
 const { REACT_APP_ENV = 'dev' } = process.env;
 
-const baseUrl='/admin'
 
 export default defineConfig({
 
   define:{
-    BASE_URL:baseUrl,
-    API_URL:'http://localhost:5000/admin',
+    REACT_APP_BASE_URL:process.env.REACT_APP_BASE_URL,
+    REACT_APP_API_URL:process.env.REACT_APP_API_URL
   },
 
-  base: `${baseUrl}/`,
-  publicPath: `${baseUrl}/`,
+  base: `${process.env.REACT_APP_BASE_URL}/`,
+  publicPath: `${process.env.REACT_APP_BASE_URL}/`,
 
   /**
    * @name 开启 hash 模式
@@ -137,7 +136,7 @@ export default defineConfig({
   headScripts: [
     // 解决首次加载时白屏的问题
     
-    { src: `${baseUrl}/scripts/loading.js`, async: true }
+    { src: `${process.env.REACT_APP_BASE_URL}/scripts/loading.js`, async: true }
   ],
   //================ pro 插件配置 =================
   presets: ['umi-presets-pro'],

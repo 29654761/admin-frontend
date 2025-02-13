@@ -21,8 +21,6 @@ import Settings from '../../../../config/defaultSettings';
 import { decrypt, encrypt } from '@/services/ant-design-pro/cryptor';
 
 
-declare const BASE_URL:string;
-
 
 
 const useStyles = createStyles(({ token }) => {
@@ -195,6 +193,10 @@ const Login: React.FC = () => {
   };
   const { code, msg, data } = userLoginState;
 
+  useEffect(()=>{
+    console.log('===>',REACT_APP_API_URL)
+    console.log(process.env)
+  })
   
   return (
 
@@ -220,7 +222,7 @@ const Login: React.FC = () => {
             minWidth: 280,
             maxWidth: '75vw',
           }}
-          logo={<img alt="logo" src={`${BASE_URL}/logo.svg`} />}
+          logo={<img alt="logo" src={`${REACT_APP_BASE_URL}/logo.svg`} />}
           title="Ant Design"
           subTitle={intl.formatMessage({ id: 'pages.layouts.userLayout.title' })}
           request={()=>loadAuth()}

@@ -3,7 +3,6 @@
 import { getLocale, request } from '@umijs/max';
 import { createHmac} from 'crypto';
 
-declare const API_URL:string;
 
 //const ApiServer="http://localhost:5000/admin"
 
@@ -37,7 +36,7 @@ async function requestFor<T>(path: string, data?: any) {
   const signature = signRequest(body ? body : '', ts)
 
   const lang = getLocale()
-  let rsp = await request<API.Response<T>>(`${API_URL}${path}`, {
+  let rsp = await request<API.Response<T>>(`${REACT_APP_API_URL}${path}`, {
     method: 'POST',
     data: body,
     headers: {
@@ -61,7 +60,7 @@ async function requestFormData<T>(path: string, data?: FormData) {
   }
   
   const lang = getLocale()
-  let rsp = await request<API.Response<T>>(`${API_URL}${path}`, {
+  let rsp = await request<API.Response<T>>(`${REACT_APP_API_URL}${path}`, {
     method: 'POST',
     data: data,
     headers: {

@@ -9,7 +9,7 @@ import defaultSettings from '../config/defaultSettings';
 import { errorConfig } from './requestErrorConfig';
 
 const isDev = process.env.NODE_ENV === 'development';
-declare const BASE_URL:string;
+
 const loginPath = '/user/login';
 /**
  * @see  https://umijs.org/zh-CN/plugins/plugin-initial-state
@@ -46,7 +46,7 @@ export async function getInitialState(): Promise<{
   // 如果不是登录页面，执行
   const { location } = history;
 
-  if (location.pathname !== `${BASE_URL}${loginPath}`) {
+  if (location.pathname !== `${REACT_APP_BASE_URL}${loginPath}`) {
     const currentUserRsp = await fetchUserInfo();
     console.log('currentUser=%o',currentUserRsp)
     const modules=await fetchModules();
@@ -96,7 +96,7 @@ export const layout: RunTimeLayoutConfig = ({ initialState, setInitialState }) =
       }
 
       console.log('first_change_pwd',initialState?.first_change_pwd)
-      if(initialState?.first_change_pwd===false&& location.pathname !== `${BASE_URL}${loginPath}`){
+      if(initialState?.first_change_pwd===false&& location.pathname !== `${REACT_APP_BASE_URL}${loginPath}`){
         console.log('onPageChange: firs changed passowd is false, go to change password')
         history.push('/user/chgpwd');
       }
