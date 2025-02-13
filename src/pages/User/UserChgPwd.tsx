@@ -22,7 +22,7 @@ const UserChgPwd: React.FC = () => {
 
         setLoading(true)
 
-        var rsp = await changePwd(item)
+        const rsp = await changePwd(item)
         setLoading(false)
         if (rsp.code != 0) {
             message.error(intl.formatMessage({ id: 'request.error' }, { msg: rsp.msg }));

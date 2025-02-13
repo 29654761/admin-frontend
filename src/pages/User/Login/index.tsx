@@ -1,17 +1,14 @@
 import { Footer } from '@/components';
 import { login } from '@/services/ant-design-pro/api';
-import { getFakeCaptcha } from '@/services/ant-design-pro/login';
 import {
   AlipayCircleOutlined,
   LockOutlined,
-  MobileOutlined,
   TaobaoCircleOutlined,
   UserOutlined,
   WeiboCircleOutlined,
 } from '@ant-design/icons';
 import {
   LoginForm,
-  ProFormCaptcha,
   ProFormCheckbox,
   ProFormText,
 } from '@ant-design/pro-components';
@@ -21,11 +18,12 @@ import { createStyles } from 'antd-style';
 import React, { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Settings from '../../../../config/defaultSettings';
-import { stringify } from 'querystring';
 import { decrypt, encrypt } from '@/services/ant-design-pro/cryptor';
 
 
 declare const BASE_URL:string;
+
+
 
 const useStyles = createStyles(({ token }) => {
   return {
@@ -124,8 +122,6 @@ const Login: React.FC = () => {
     }
   };
 
-
-
   const saveAuth=(auth:any)=>{
     const s=JSON.stringify(auth);
     const s1=encrypt(Buffer.from(s));
@@ -141,7 +137,7 @@ const Login: React.FC = () => {
     }
 
     const s1=decrypt(Buffer.from(s,'base64'))
-    if(s1.length==0){
+    if(s1.length===0){
       return {}
     }
 
@@ -167,8 +163,9 @@ const Login: React.FC = () => {
           localStorage.removeItem('auth')
         }
 
-        sessionStorage.setItem('session', rsp.data?.session!);
-
+        if(rsp.data?.session){
+          sessionStorage.setItem('session', rsp.data.session);
+        }
         message.success(defaultLoginSuccessMessage);
         await fetchUserInfo();
         const urlParams = new URL(window.location.href).searchParams;

@@ -4,4 +4,8 @@ module.exports = {
     page: true,
     REACT_APP_ENV: true,
   },
+  rules: {
+    'no-unused-vars': 'off',  // 关闭检查
+    "@typescript-eslint/no-unused-vars": "warn"
+  },
 };

@@ -2,63 +2,54 @@
 /* eslint-disable */
 
 declare namespace API {
-  type CurrentUser = {
-    name?: string;
-    avatar?: string;
-    userid?: string;
-    email?: string;
-    signature?: string;
-    title?: string;
-    group?: string;
-    tags?: { key?: string; label?: string }[];
-    notifyCount?: number;
-    unreadCount?: number;
-    country?: string;
-    access?: string;
-    geographic?: {
-      province?: { label?: string; key?: string };
-      city?: { label?: string; key?: string };
-    };
-    address?: string;
-    phone?: string;
-  };
+
+
+  type Response<T> = {
+    code: int
+    msg?: string
+    data?: T
+  }
+
+
+  type Account = {
+    id: string
+    name: string
+    nickname: string
+    avatar: string
+    active: boolean
+    created_at: number
+    updated_at: number
+  }
+
+
+  type Module = {
+    id: string
+    preant_id: string
+    name: string
+    visible: boolean
+    order: int
+    path: string
+    actions?: string[]
+    children?: Module2[]
+  }
+
+
+
+  type LoginRequest = {
+    username: string
+    password: string
+  }
+
+  type LoginResponse = {
+    session: string
+    fcp: boolean
+  }
+
 
   type LoginResult = {
     status?: string;
     type?: string;
     currentAuthority?: string;
-  };
-
-  type PageParams = {
-    current?: number;
-    pageSize?: number;
-  };
-
-  type RuleListItem = {
-    key?: number;
-    disabled?: boolean;
-    href?: string;
-    avatar?: string;
-    name?: string;
-    owner?: string;
-    desc?: string;
-    callNo?: number;
-    status?: number;
-    updatedAt?: string;
-    createdAt?: string;
-    progress?: number;
-  };
-
-  type RuleList = {
-    data?: RuleListItem[];
-    /** 列表的内容总数 */
-    total?: number;
-    success?: boolean;
-  };
-
-  type FakeCaptcha = {
-    code?: number;
-    status?: string;
   };
 
   type LoginParams = {
@@ -68,34 +59,276 @@ declare namespace API {
     type?: string;
   };
 
-  type ErrorResponse = {
-    /** 业务约定的错误码 */
-    errorCode: string;
-    /** 业务上的错误信息 */
-    errorMessage?: string;
-    /** 业务上的请求是否成功 */
-    success?: boolean;
-  };
+  type CurrentUserRequest = {
+    session: string
+  }
 
-  type NoticeIconList = {
-    data?: NoticeIconItem[];
-    /** 列表的内容总数 */
-    total?: number;
-    success?: boolean;
-  };
+  type CurrentUserResponse = {
+    account: Account
+    fcp?: boolean
+  }
 
-  type NoticeIconItemType = 'notification' | 'message' | 'event';
+  type CurrentUserModulesRequest = {
+    modules?: Module[]
+  }
 
-  type NoticeIconItem = {
-    id?: string;
-    extra?: string;
-    key?: string;
-    read?: boolean;
-    avatar?: string;
-    title?: string;
-    status?: string;
-    datetime?: string;
-    description?: string;
-    type?: NoticeIconItemType;
-  };
+  type ReorderModuleRequest = {
+    orders: any
+  }
+
+  type ChangePasswordRequest = {
+    old_pwd: string
+    new_pwd: string
+  }
+
+
+
+
+
+
+  type UpdateModuleRequest = {
+    modules: Module2[]
+  }
+
+
+  type Role = {
+    id: string
+    name: string
+    visible: boolean
+  }
+
+  type ListRoleRequest = {
+    search?: string
+    page: number
+    page_size: number
+  }
+
+  type ListRoleResponse = {
+    total?: number
+    items: Role[]
+  }
+
+  type AddRoleRequest = {
+    name: string
+    visible: boolean
+  }
+  type UpdateRoleRequest = {
+    id: string
+    name?: string
+    visible?: boolean
+  }
+  type GetRoleRequest={
+    id:string
+  }
+  type GetRoleResponse={
+    item:Role
+  }
+  type DeleteRoleRequest = {
+    ids: string[]
+  }
+  type ModuleItem={
+    mod_id: string
+    actions?: string[]
+  }
+
+  type SetRoleModulesRequest={
+    role_id:string
+    items:RoleModuleItem[]
+  }
+
+  type GetRoleModulesRequest={
+    role_id:string
+  }
+  type GetRoleModulesResponse={
+    items:Module[]
+  }
+
+  type ListAccountRequest = {
+    search?: string
+    page: number
+    page_size: number
+  }
+
+  type ListAccountResponse = {
+    total?: number
+    items: Account[]
+  }
+
+
+  type AddAccountRequest = {
+    name: string
+    password: string
+    nickname: string
+    avatar: string
+    active: boolean
+  }
+
+  type AddAccountResponse = {
+    item: API.Account
+  }
+
+  type UpdateAccountRequest = {
+    id: string
+    name?: string
+    password?: string
+    nickname?: string
+    avatar?: string
+    active?: boolean
+  }
+
+  type UpdateAccountResponse = {
+    item: API.Account
+  }
+
+  type DeleteAccountsRequest = {
+    ids: string[]
+  }
+
+  type GetAccountRequest = {
+    id: string
+  }
+
+  type GetAccountResponse = {
+    item: API.Account
+  }
+
+
+
+
+  type Corp = {
+    id: string
+    name: string
+    type: CorpType
+    created_at: number
+    updated_at: number
+  }
+
+  type CorpDepartment = {
+    id: string
+    corp_id: string
+    parent_id?: string
+    name: string
+    type: CorpDepartmentType
+
+  }
+
+  type ListCorpRequest = {
+    search?: string
+    page: number
+    page_size: number
+  }
+
+  type ListCorpResponse = {
+    total: number,
+    items: Corp[],
+  }
+
+
+
+  type AddCorpRequest = {
+    name: string
+    type: CorpType
+  }
+
+  type AddCorpResponse = {
+    item: Corp
+  }
+
+  type UpdateCorpRequest = {
+    id: string
+    name?: string
+    type?: CorpType
+  }
+
+  type UpdateCorpResponse = {
+    item: Corp
+  }
+
+  type GetCorpRequest={
+    id:string
+  }
+  type GetCorpResponse={
+    item:Corp
+  }
+
+  type DeleteCorpsRequest = {
+    ids: string[]
+  }
+
+
+
+  type SystemOption = {
+    name: string
+    value: string
+    desc: string
+  }
+
+  type ListSystemOptionRequest = {
+    search: string
+
+  }
+
+  type ListSystemOptionResponse = {
+    items: SystemOption[]
+  }
+
+  type AddSystemOptionRequest = {
+    name: string
+    value: string
+    desc: string
+  }
+
+  type AddSystemOptionResponse = {
+    item: SystemOption
+  }
+
+  type UpdateSystemOptionRequest = {
+    name: string
+    value?: string
+    desc?: string
+  }
+
+  type UpdateSystemOptionResponse = {
+    item: SystemOption
+  }
+
+  type DeleteSystemOptionsRequest = {
+    names: string[]
+  }
+
+  type AccountModulesRequest = {
+    acc_id: string
+  }
+  type AccountModulesResponse = {
+    modules: Module[]
+  }
+
+  type CombinedModulesRequest = {
+    acc_id: string
+  }
+  type CombinedModulesResponse = {
+    modules: Module[]
+  }
+
+  type GetAccountRolesRequest = {
+    acc_id: string
+  }
+  type GetAccountRolesResponse = {
+    items: Role[]
+  }
+
+  type SetAccountRolesRequest = {
+    acc_id: string
+    role_ids:string[]
+  }
+
+  type ModuleItem={
+    mod_id: string
+    actions?: string[]
+  }
+
+  type SetAccountModulesRequest={
+    acc_id:string
+    items:ModuleItem[]
+  }
 }
