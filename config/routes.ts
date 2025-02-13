@@ -22,12 +22,80 @@ export default [
       },
     ],
   },
+  
   {
     path: '/welcome',
-    name: 'welcome',
-    icon: 'smile',
+    icon:'smile',
+    name:'welcome',
     component: './Welcome',
+    access:'canHome'
   },
+  {
+    path: '/account',
+    name: 'account',
+    icon: 'user',
+    access: 'canAccount',
+    component: './Account/AccountIndex',
+  },
+  {
+    name:'permission',
+    hideInMenu:true,
+    path: '/account/permission',
+    component: './Account/AccountPermission',
+    access:'canAccountAndPermission',
+  },  
+  {
+    path: '/corp',
+    name: 'corp',
+    icon: 'apartment',
+    access: 'canCorp',
+    component: './Corp/CorpIndex'
+  },
+  {
+    path: '/permission',
+    name:'permission',
+    icon:'key',
+    access:'canPermission',
+    routes: [
+      {
+        path: '/permission',
+        redirect: '/permission/module',
+      },
+      {
+        name:'module',
+        icon:'appstore',
+        path: '/permission/module',
+        component: './Permission/Module',
+        access:'canModule'
+      },
+      {
+        name:'role',
+        icon:'userAdd',
+        path: '/permission/role',
+        component: './Permission/Role',
+        access:'canRole'
+      },
+      {
+        name:'module',
+        hideInMenu:true,
+        path: '/permission/role/modules',
+        component: './Permission/RoleModules',
+        access:'canPermission',
+      },
+    ],
+  },
+  {
+    path: '/system-options',
+    name: 'options',
+    icon: 'setting',
+    access: 'canOptions',
+    component: './SystemOption/SystemOptionIndex'
+  },
+  {
+    path: '/user/chgpwd',
+    component: './User/UserChgPwd'
+  },
+  /*
   {
     path: '/admin',
     name: 'admin',
@@ -51,6 +119,7 @@ export default [
     path: '/list',
     component: './TableList',
   },
+  */
   {
     path: '/',
     redirect: '/welcome',
@@ -60,4 +129,5 @@ export default [
     layout: false,
     component: './404',
   },
+  
 ];

@@ -1,5 +1,13 @@
 export default {
   'menu.welcome': '欢迎',
+  'menu.permission':'权限管理',
+  'menu.permission.module':'模块管理',
+  'menu.permission.role':'角色管理',
+  'menu.corp':'企业管理',
+  'menu.accountmgr':'帐号管理',
+  'menu.options':'系统配置',
+  'menu.account': '帐号管理',
+
   'menu.more-blocks': '更多区块',
   'menu.home': '首页',
   'menu.admin': '管理页',
@@ -40,8 +48,6 @@ export default {
   'menu.exception.not-find': '404',
   'menu.exception.server-error': '500',
   'menu.exception.trigger': '触发错误',
-  'menu.account': '个人页',
-  'menu.account.center': '个人中心',
   'menu.account.settings': '个人设置',
   'menu.account.trigger': '触发报错',
   'menu.account.logout': '退出登录',
