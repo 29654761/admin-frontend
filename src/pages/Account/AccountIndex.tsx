@@ -35,8 +35,8 @@ const AccountIndex: React.FC = () => {
     const columns: TableProps<API.Account>['columns'] = [
         {
             title: intl.formatMessage({ id: 'table.username' }),
-            dataIndex: 'username',
-            key: 'username',
+            dataIndex: 'name',
+            key: 'name',
         },
         {
             title: intl.formatMessage({ id: 'table.nickname' }),
