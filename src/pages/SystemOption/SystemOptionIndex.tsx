@@ -119,7 +119,7 @@ const SystemOptionIndex: React.FC = () => {
         <PageContainer>
             <Space direction="horizontal">
                 <Search
-                    placeholder={intl.formatMessage({ id: 'search.account' })}
+                    placeholder={intl.formatMessage({ id: 'search' })}
                     allowClear
                     size="middle"
                     onSearch={onSearch}

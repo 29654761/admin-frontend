@@ -21,6 +21,7 @@ export default {
     'table.value':'Value',
     'table.desc':'Description',
 
+    'search':'Search',
     'search.account':'ID/Username/Nickname',
     'search.corp':'ID/Name',
     'search.role':'Name',

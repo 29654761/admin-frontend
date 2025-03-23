@@ -22,6 +22,7 @@ export default {
     'table.value':'值',
     'table.desc':'描述',
 
+    'search':'搜索',
     'search.account':'ID/用户名/昵称',
     'search.corp':'ID/名称',
     'search.role':'名称',
