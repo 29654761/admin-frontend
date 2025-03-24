@@ -174,7 +174,7 @@ export async function updateAccount(req: API.UpdateAccountRequest) {
   if (req.password) {
     req.password = signPassword(req.password)
   }
-  return await requestFor<API.UpdateAccountResponse>('/account/edit', req);
+  return await requestFor<any>('/account/edit', req);
 }
 
 export async function deleteAccounts(req: API.DeleteAccountsRequest) {
@@ -196,7 +196,7 @@ export async function addCorp(req:API.AddCorpRequest) {
 
 
 export async function updateCorp(req:API.UpdateCorpRequest) {
-  return await requestFor<API.UpdateCorpResponse>('/corp/edit',req)
+  return await requestFor<any>('/corp/edit',req)
 }
 
 export async function getCorp(req:API.GetCorpRequest) {

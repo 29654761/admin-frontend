@@ -176,10 +176,6 @@ declare namespace API {
     active?: boolean
   }
 
-  type UpdateAccountResponse = {
-    item: API.Account
-  }
-
   type DeleteAccountsRequest = {
     ids: string[]
   }
@@ -240,10 +236,6 @@ declare namespace API {
     type?: CorpType
   }
 
-  type UpdateCorpResponse = {
-    item: Corp
-  }
-
   type GetCorpRequest={
     id:string
   }
@@ -286,10 +278,6 @@ declare namespace API {
     name: string
     value?: string
     desc?: string
-  }
-
-  type UpdateSystemOptionResponse = {
-    item: SystemOption
   }
 
   type DeleteSystemOptionsRequest = {
