@@ -14,7 +14,8 @@ const AccountIndex: React.FC = () => {
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [page, setPage] = useState(1)
     const [search, setSearch] = useState('')
-    const [pageSize, setPageSize] = useState(20)
+    const [pageSize, setPageSize] = useState(10)
+    const [total,setTotal]=useState(0)
     const [isLoading, setLoading] = useState(false)
     const intl = useIntl();
     const access = useAccess()
@@ -117,6 +118,7 @@ const AccountIndex: React.FC = () => {
         showQuickJumper: false,
         pageSize: pageSize,
         current: page,
+        total:total,
         onShowSizeChange: (current: number, pageSize: number) => { setPageSize(pageSize) },
         onChange: (current: number) => { setPage(current) },
     };
@@ -126,6 +128,7 @@ const AccountIndex: React.FC = () => {
         try {
             const r = await listAccount({ search: search, page: page, page_size: pageSize });
             setItems(r.data?.items!)
+            setTotal(r.data?.total!)
         }
         finally {
             setLoading(false)

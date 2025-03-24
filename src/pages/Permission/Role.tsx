@@ -12,7 +12,8 @@ const Role: React.FC = () => {
     const [roles, setRoles] = useState<API.Role[]>()
     const [page, setPage] = useState(1)
     const [search, setSearch] = useState('')
-    const [pageSize, setPageSize] = useState(20)
+    const [pageSize, setPageSize] = useState(10)
+    const [total,setTotal]=useState(0)
     const [isLoading, setLoading] = useState(false)
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const modal = createRef<any>()
@@ -29,6 +30,7 @@ const Role: React.FC = () => {
             const r = await listRole({ search: search, page: page, page_size: pageSize })
             if (r.code === 0) {
                 setRoles(r.data?.items)
+                setTotal(r.data?.total!)
             }
         }
         finally {
