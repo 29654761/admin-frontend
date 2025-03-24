@@ -32,6 +32,7 @@ const SelectModuleModal: React.FC<SelectModuleModalProps> = (props) => {
 
     const refresh = async () => {
         setTableLoading(true)
+        setLoading(true)
         try {
             var r = await listModule()
             if (r.code == 0) {
@@ -46,6 +47,7 @@ const SelectModuleModal: React.FC<SelectModuleModalProps> = (props) => {
         }
         finally {
             setTableLoading(false)
+            setLoading(false)
         }
     }
 

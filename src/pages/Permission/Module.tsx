@@ -134,7 +134,7 @@ const Module: React.FC = () => {
         <PageContainer>
             <Table key={nanoid()} rowKey={a => a.id} loading={isLoading} expandable={{ defaultExpandAllRows: true }} pagination={false} columns={columns} dataSource={modules} />
             <Row justify='center' align='middle' style={{padding:'10px'}}>
-                <Button onClick={onSave} type="primary" style={{width:200}}><FormattedMessage id='btn.save' /></Button>
+                <Button loading={isLoading} onClick={onSave} type="primary" style={{width:200}}><FormattedMessage id='btn.save' /></Button>
             </Row>
         </PageContainer>
     )

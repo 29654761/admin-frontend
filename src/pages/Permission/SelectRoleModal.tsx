@@ -29,6 +29,7 @@ const SelectRoleModal: React.FC<SelectRoleModalProps> = (props) => {
 
     const refresh = async () => {
         setTableLoading(true)
+        setLoading(true)
         try {
             const r = await listRole({ page: page, page_size: pageSize })
             if (r.code === 0) {
@@ -40,6 +41,7 @@ const SelectRoleModal: React.FC<SelectRoleModalProps> = (props) => {
         }
         finally {
             setTableLoading(false)
+            setLoading(false)
         }
     }
 
