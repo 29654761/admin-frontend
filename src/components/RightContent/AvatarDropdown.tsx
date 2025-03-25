@@ -51,6 +51,8 @@ export const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu, childre
     const redirect = urlParams.get('redirect');
     // Note: There may be security issues, please note
     if (window.location.pathname !== '/user/login' && !redirect) {
+      const baseUrl = REACT_APP_BASE_URL
+      const redirectPath = pathname.substring(baseUrl.length)
       history.replace({
         pathname: '/user/login',
         search: stringify({
