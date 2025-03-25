@@ -126,7 +126,7 @@ export default [
   },
   {
     path: '*',
-    layout: false,
+    layout: true,
     component: './404',
   },
   

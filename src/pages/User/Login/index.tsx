@@ -118,6 +118,11 @@ const Login: React.FC = () => {
         }));
       });
     }
+
+    return {
+      userInfo,
+      modules
+    }
   };
 
   const saveAuth=(auth:any)=>{
@@ -165,9 +170,13 @@ const Login: React.FC = () => {
           sessionStorage.setItem('session', rsp.data.session);
         }
         message.success(defaultLoginSuccessMessage);
-        await fetchUserInfo();
+        const ui=await fetchUserInfo();
         const urlParams = new URL(window.location.href).searchParams;
-        const url = urlParams.get('redirect') || '/'
+        let defRedirectUrl='/';
+        if(ui.modules&&ui.modules.length>0){
+          defRedirectUrl=ui.modules[0].path
+        }
+        const url = urlParams.get('redirect') || defRedirectUrl
         console.log('Redirect to ' + url);
         history.push(url);
         
