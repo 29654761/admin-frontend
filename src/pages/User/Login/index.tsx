@@ -167,7 +167,7 @@ const Login: React.FC = () => {
         }
 
         if(rsp.data?.session){
-          sessionStorage.setItem('session', rsp.data.session);
+          localStorage.setItem('session', rsp.data.session);
         }
         message.success(defaultLoginSuccessMessage);
         const ui=await fetchUserInfo();

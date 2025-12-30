@@ -1,7 +1,7 @@
 // @ts-ignore
 /* eslint-disable */
 import { getLocale, request } from '@umijs/max';
-import { createHmac} from 'crypto';
+import { createHmac } from 'crypto';
 
 
 //const ApiServer="http://localhost:5000/admin"
@@ -23,7 +23,7 @@ function signRequest(body: string, ts: number) {
 
 async function requestFor<T>(path: string, data?: any) {
 
-  let session = sessionStorage.getItem('session')
+  let session = localStorage.getItem('session')
   if (!session) {
     session = '';
   }
@@ -54,7 +54,7 @@ async function requestFor<T>(path: string, data?: any) {
 
 async function requestFormData<T>(path: string, data?: FormData) {
 
-  let session = sessionStorage.getItem('session')
+  let session = localStorage.getItem('session')
   if (!session) {
     session = '';
   }
