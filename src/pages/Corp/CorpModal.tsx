@@ -39,6 +39,7 @@ const CorpModal: React.FC<CorpModalProps> = (props) => {
     }
 
     const showEdit = (item: Item) => {
+        form.setFieldsValue({ name: '', type: CorpType.Default })
         form.setFieldsValue(item)
         setAdd(false)
         setOpen(true)

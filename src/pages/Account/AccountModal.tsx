@@ -45,6 +45,7 @@ const AccountModal: React.FC<AccountModalProps> = (props) => {
     const showEdit = (item: Item) => {
         setAdd(false)
         setEditPwd(false)
+        form.setFieldsValue({ id: undefined, name: '', password: '', nickname: '', avatar: '', active: true })
         form.setFieldsValue(item)
         setOpen(true)
     }

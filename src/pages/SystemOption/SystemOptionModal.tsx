@@ -35,6 +35,7 @@ const SystemOptionModal: React.FC<SystemOptionModalProps> = (props) => {
 
     const showEdit = (item: Item) => {
         setAdd(false)
+        form.setFieldsValue({ name: '', value: '',desc:'' })
         form.setFieldsValue(item)
         setOpen(true)
     }
